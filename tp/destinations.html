@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations - TravelHub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>TravelHub</h1>
+                </div>
+                <nav class="nav">
+                    <button class="menu-toggle" id="menuToggle">☰</button>
+                    <ul class="nav-links" id="navLinks">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="destinations.html" class="active">Destinations</a></li>
+                        <li><a href="booking.html">Book Now</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn-secondary" id="loginBtn">Login</button>
+                    <button class="btn-primary" id="signupBtn">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Explore Destinations</h1>
+            <p>Discover amazing places around the world</p>
+        </div>
+    </section>
+
+    <!-- Filters and Destinations -->
+    <section class="destinations-section">
+        <div class="container">
+            <div class="destinations-layout">
+                <!-- Sidebar Filters -->
+                <aside class="filters-sidebar">
+                    <h3>Filter By</h3>
+                    <div class="filter-group">
+                        <label>
+                            <input type="checkbox" class="region-filter" value="asia"> Asia
+                        </label>
+                        <label>
+                            <input type="checkbox" class="region-filter" value="europe"> Europe
+                        </label>
+                        <label>
+                            <input type="checkbox" class="region-filter" value="americas"> Americas
+                        </label>
+                        <label>
+                            <input type="checkbox" class="region-filter" value="africa"> Africa
+                        </label>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Price Range</label>
+                        <input type="range" id="priceRange" min="0" max="5000" value="5000">
+                        <p>Up to $<span id="priceValue">5000</span></p>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Rating</label>
+                        <select id="ratingFilter">
+                            <option value="">All Ratings</option>
+                            <option value="5">⭐⭐⭐⭐⭐ 5 Stars</option>
+                            <option value="4">⭐⭐⭐⭐ 4+ Stars</option>
+                            <option value="3">⭐⭐⭐ 3+ Stars</option>
+                        </select>
+                    </div>
+
+                    <button class="btn-secondary" id="resetFilters">Reset Filters</button>
+                </aside>
+
+                <!-- Destinations Grid -->
+                <main class="destinations-main">
+                    <div class="destinations-grid" id="allDestinations">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About TravelHub</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Feedback</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Accessibility</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#">Facebook</a>
+                        <a href="#">Twitter</a>
+                        <a href="#">Instagram</a>
+                        <a href="#">LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TravelHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script src="destinations.js"></script>
+</body>
+</html>

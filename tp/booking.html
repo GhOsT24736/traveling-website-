@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Trip - TravelHub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>TravelHub</h1>
+                </div>
+                <nav class="nav">
+                    <button class="menu-toggle" id="menuToggle">☰</button>
+                    <ul class="nav-links" id="navLinks">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="destinations.html">Destinations</a></li>
+                        <li><a href="booking.html" class="active">Book Now</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn-secondary" id="loginBtn">Login</button>
+                    <button class="btn-primary" id="signupBtn">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Book Your Trip</h1>
+            <p>Complete your travel booking in just a few steps</p>
+        </div>
+    </section>
+
+    <!-- Booking Form -->
+    <section class="booking-section">
+        <div class="container">
+            <div class="booking-layout">
+                <!-- Booking Form -->
+                <main class="booking-form-container">
+                    <form class="booking-form" id="bookingForm">
+                        <!-- Step 1: Trip Details -->
+                        <div class="booking-step" id="step1">
+                            <h2>Trip Details</h2>
+                            <div class="form-group">
+                                <label for="tripDestination">Destination *</label>
+                                <input type="text" id="tripDestination" placeholder="Where are you going?" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="tripCheckIn">Check In *</label>
+                                    <input type="date" id="tripCheckIn" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tripCheckOut">Check Out *</label>
+                                    <input type="date" id="tripCheckOut" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="tripGuests">Number of Guests *</label>
+                                    <select id="tripGuests" required>
+                                        <option value="">Select guests</option>
+                                        <option value="1">1 Guest</option>
+                                        <option value="2">2 Guests</option>
+                                        <option value="3">3 Guests</option>
+                                        <option value="4">4 Guests</option>
+                                        <option value="5">5+ Guests</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tripType">Trip Type *</label>
+                                    <select id="tripType" required>
+                                        <option value="">Select type</option>
+                                        <option value="hotel">Hotel</option>
+                                        <option value="flight">Flight</option>
+                                        <option value="package">Package</option>
+                                        <option value="tour">Guided Tour</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-primary" onclick="nextStep(2)">Next</button>
+                        </div>
+
+                        <!-- Step 2: Personal Information -->
+                        <div class="booking-step hidden" id="step2">
+                            <h2>Personal Information</h2>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">First Name *</label>
+                                    <input type="text" id="firstName" placeholder="John" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Last Name *</label>
+                                    <input type="text" id="lastName" placeholder="Doe" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" placeholder="john@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" placeholder="+1 (555) 000-0000" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="address">Address *</label>
+                                <input type="text" id="address" placeholder="123 Main St" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="city">City *</label>
+                                    <input type="text" id="city" placeholder="New York" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="country">Country *</label>
+                                    <input type="text" id="country" placeholder="United States" required>
+                                </div>
+                            </div>
+                            <div class="button-group">
+                                <button type="button" class="btn-secondary" onclick="prevStep(1)">Back</button>
+                                <button type="button" class="btn-primary" onclick="nextStep(3)">Next</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Payment -->
+                        <div class="booking-step hidden" id="step3">
+                            <h2>Payment Information</h2>
+                            <div class="form-group">
+                                <label for="cardName">Cardholder Name *</label>
+                                <input type="text" id="cardName" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cardNumber">Card Number *</label>
+                                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="expiry">Expiry Date *</label>
+                                    <input type="text" id="expiry" placeholder="MM/YY" maxlength="5" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cvv">CVV *</label>
+                                    <input type="text" id="cvv" placeholder="123" maxlength="3" required>
+                                </div>
+                            </div>
+                            <div class="form-group checkbox">
+                                <input type="checkbox" id="terms" required>
+                                <label for="terms">I agree to the terms and conditions</label>
+                            </div>
+                            <div class="button-group">
+                                <button type="button" class="btn-secondary" onclick="prevStep(2)">Back</button>
+                                <button type="submit" class="btn-primary">Complete Booking</button>
+                            </div>
+                        </div>
+                    </form>
+                </main>
+
+                <!-- Booking Summary -->
+                <aside class="booking-summary">
+                    <h3>Booking Summary</h3>
+                    <div class="summary-item">
+                        <span>Destination:</span>
+                        <strong id="summaryDestination">-</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Check In:</span>
+                        <strong id="summaryCheckIn">-</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Check Out:</span>
+                        <strong id="summaryCheckOut">-</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Guests:</span>
+                        <strong id="summaryGuests">-</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Trip Type:</span>
+                        <strong id="summaryType">-</strong>
+                    </div>
+                    <hr>
+                    <div class="summary-item total">
+                        <span>Total Price:</span>
+                        <strong id="summaryPrice">$0</strong>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About TravelHub</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Feedback</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Accessibility</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#">Facebook</a>
+                        <a href="#">Twitter</a>
+                        <a href="#">Instagram</a>
+                        <a href="#">LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TravelHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script src="booking.js"></script>
+</body>
+</html>
